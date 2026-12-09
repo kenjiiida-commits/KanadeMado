@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-kanade">
+    <comment>KanadeMado song file</comment>
+    <comment xml:lang="ja">かなで窓の指示ファイル</comment>
+    <glob pattern="*.kanade"/>
+    <glob pattern="*.kanade.json" weight="80"/>
+  </mime-type>
+</mime-info>

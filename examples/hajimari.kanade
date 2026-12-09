@@ -1,0 +1,36 @@
+{
+  "format": "kanade",
+  "version": 1,
+  "title": "はじまりの窓（サンプル）",
+  "tempo": 104,
+  "key": "C",
+  "scale": "major",
+  "instruments": {
+    "melody": "flute",
+    "chords": "piano",
+    "bass": "finger_bass",
+    "drums": "soft"
+  },
+  "chord_style": "arp",
+  "sections": {
+    "intro": {
+      "chords": ["C", "Am", "F", "G"],
+      "drums": "none"
+    },
+    "A": {
+      "chords": ["C", "Am", "F", "G", "C", "Am", "Dm7", "G7"],
+      "melody": "E4:1 G4:1 C5:1.5 B4:0.5 | A4:2 E4:2 | F4:1 A4:1 C5:1 D5:1 | B4:3 R:1 | E5:1 D5:1 C5:1 G4:1 | A4:1 C5:1 E5:2 | D5:1 C5:1 A4:1 F4:1 | G4:4"
+    },
+    "B": {
+      "chords": ["F", "G", "Em7", "Am", "Dm7", "G", "C", "C"],
+      "chord_style": "pulse",
+      "melody": "A4:1 C5:1 F5:1.5 E5:0.5 | D5:2 B4:2 | G4:1 B4:1 E5:1 D5:1 | C5:2 A4:2 | F4:1 A4:1 D5:1.5 C5:0.5 | B4:1 D5:1 G5:2 | E5+G5:4 | R:4"
+    },
+    "ending": {
+      "chords": ["F G", "C"],
+      "drums": "none",
+      "melody": "A4:1 B4:1 D5:2 | C5+E5:4"
+    }
+  },
+  "structure": ["intro", "A", "B", "A", "ending"]
+}

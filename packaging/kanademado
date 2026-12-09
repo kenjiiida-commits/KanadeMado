@@ -1,0 +1,9 @@
+#!/bin/sh
+# かなで窓 起動用
+export PYTHONPATH=/usr/share/kanademado${PYTHONPATH:+:$PYTHONPATH}
+if ! python3 -c "import PySide6" 2>/dev/null; then
+  MSG="かなで窓を動かすには PySide6 が必要です。端末で次を実行してください:\n\npip install --user --break-system-packages PySide6"
+  if command -v zenity >/dev/null; then zenity --error --text="$MSG"; else printf "$MSG\n"; fi
+  exit 1
+fi
+exec python3 -m kanademado.main "$@"

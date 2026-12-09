@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=KanadeMado
+Name[ja]=かなで窓
+Comment=Make background music for your videos
+Comment[ja]=動画のBGMをかんたんに作る
+Exec=kanademado %f
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=BGM;music;composer;
+MimeType=application/x-kanade;
