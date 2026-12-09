@@ -24,13 +24,15 @@ Version: $VER
 Section: sound
 Priority: optional
 Architecture: all
-Depends: python3, fluidsynth, fluid-soundfont-gm, ffmpeg
+Depends: python3, python3-numpy, fluidsynth, fluid-soundfont-gm, ffmpeg
+Recommends: alsa-utils
 Maintainer: Kenji Iida <kenjiiida2210@gmail.com>
 Homepage: https://github.com/kenjiiida-commits/KanadeMado
 Description: Easy background music maker for videos (Mado series)
  KanadeMado creates original background music for YouTube videos.
  Choose a mood and a length, press one button, and get MP3 or WAV.
  Songs can also be written as .kanade files, for example with Claude.
+ Hum a melody and KanadeMado turns it into notes and chords.
  Requires PySide6 (pip install --user PySide6).
 CTL
 dpkg-deb --root-owner-group --build "$B" >/dev/null

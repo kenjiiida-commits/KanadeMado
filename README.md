@@ -8,6 +8,12 @@
 3. 「曲を作る」→ 試聴 → 気に入らなければ「別の曲にする」
 4. MP3 / WAV で保存（~/Music/KanadeMado）
 
+## 鼻歌から作る（v0.3.0〜）
+- 「🎤 鼻歌から作る」で録音するか、スマホのボイスメモ（m4a・mp3など）を選ぶ
+- 音の高さ・長さを読み取り、全体の音程のずれを直して、調とテンポを見つけます
+- 小節ごとにコードを付けて、そのまま鳴らせます。Claudeに「整えて」と頼むのもおすすめ
+- 鼻歌の録音は ~/Music/KanadeMado/鼻歌 に控えが残ります
+
 ## 指示ファイル（.kanade）から作る（v0.2.0〜）
 - 「🤖 Claudeに頼む」：頼み文をコピー → Claudeのチャットに貼る → 返事を貼り戻す
   - 新しく作る／今の曲を整える／今の曲の続きを作る、を選べます
@@ -25,7 +31,7 @@
 
 ## 必要なもの
 ```
-sudo apt install fluidsynth fluid-soundfont-gm ffmpeg
+sudo apt install fluidsynth fluid-soundfont-gm ffmpeg python3-numpy alsa-utils
 pip install --user --break-system-packages PySide6
 ```
 
@@ -35,7 +41,6 @@ python3 -m kanademado.main
 ```
 
 ## これから
-- v0.3.0 鼻歌の録音と音符への変換
 - v0.4.0 楽譜の書き出し（MusicXML / PDF）
 
 ## ライセンス

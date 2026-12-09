@@ -18,12 +18,14 @@ from PySide6.QtWidgets import (
 
 from . import composer, kanade, render
 from .seekbar import SeekPlayer
+from .hum_dialog import HumDialog
 
-VERSION = "0.2.2"
+VERSION = "0.3.0"
 APP_NAME = "かなで窓"
 SAVE_DIR = os.path.join(os.path.expanduser("~"), "Music", "KanadeMado")
 KANADE_FILTER = "かなで窓の指示ファイル (*.kanade *.kanade.json *.json);;すべて (*)"
 CHAT_DIR = os.path.join(SAVE_DIR, "チャット用")
+HUM_DIR = os.path.join(SAVE_DIR, "鼻歌")
 DOWNLOAD_DIRS = [os.path.expanduser("~/ダウンロード"), os.path.expanduser("~/Downloads")]
 
 
@@ -275,6 +277,9 @@ class MainWindow(QWidget):
         root.addWidget(self.file_banner)
 
         frow = QHBoxLayout()
+        b_hum = QPushButton("🎤 鼻歌から作る")
+        b_hum.setStyleSheet("font-weight:bold;")
+        b_hum.clicked.connect(self._from_hum)
         b_open = QPushButton("📂 指示ファイルを開く")
         b_open.clicked.connect(self._open_kanade)
         b_claude = QPushButton("🤖 Claudeに頼む")
@@ -287,7 +292,7 @@ class MainWindow(QWidget):
         self.b_back = QPushButton("↩ 雰囲気から作るに戻る")
         self.b_back.clicked.connect(self._back_to_preset)
         self.b_back.hide()
-        for b in (b_open, b_claude, b_dl, b_paste, self.b_back):
+        for b in (b_hum, b_open, b_claude, b_dl, b_paste, self.b_back):
             frow.addWidget(b)
         frow.addStretch()
         root.addLayout(frow)
@@ -478,6 +483,14 @@ class MainWindow(QWidget):
             return
         self._use_file_doc(doc, "貼り付け")
         self._make(new=False)
+
+    def _from_hum(self):
+        self._stop()
+        dlg = HumDialog(self, HUM_DIR, self.workdir)
+        if dlg.exec() and dlg.result_doc:
+            self._use_file_doc(dlg.result_doc, "鼻歌")
+            self.end_stop.setChecked(True)
+            self._make(new=False)
 
     def _ask_claude(self):
         mood = (composer.PRESETS[self._preset_key()]["label"] if self.file_doc is None
